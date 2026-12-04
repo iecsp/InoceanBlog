@@ -64,9 +64,18 @@ Shopware 参考：[无头 SEO URL 解析](https://developer.shopware.com/fronten
 
 ## 原生 Admin MCP
 
-连接 `/api/_mcp?toolsets=inocean-blog`，并在 Shopware 集成的 MCP allowlist 中授权 `inocean-blog-post-write` 和 `inocean-blog-category-write`。为集成角色分配 Blog 所需的创建或更新权限。两工具默认 `dryRun: true`，通过后可传 `false` 保存。每次提交一个 JSON 对象，省略 `id` 创建，提供现有 `id` 更新。使用 `sw-language-id` 编辑特定语言。
+连接 `/api/_mcp?toolsets=inocean-blog`，并在 Shopware 集成（Integration）的 MCP Allowlist 中授权所需工具，同时为角色分配相应的 Blog 与 Tag 权限：
 
-可用 Shopware 原生 `shopware-entity-search`、`shopware-entity-read` 检索文章和分类，使用实体工具管理 `ino_blog_post_tag` 标签关系。此类工具使用 Shopware 原生集成权限和 allowlist。 [Shopware MCP 文档](https://developer.shopware.com/docs/products/tools/mcp-server/intro.html)
+| 工具名 | 用途 | 关键参数与行为 |
+| --- | --- | --- |
+| `inocean-blog-post-list` | 检索与筛选博客文章（含草稿与标签） | `query`、`salesChannelId`、`categoryId`、`tagId`、`tagName`、`active`、`pinned`、`limit`、`offset` |
+| `inocean-blog-post-write` | 创建或更新博客文章并直接绑定标签 | 具名参数 `id`、`title`、`author`、`salesChannelId`、`excerpt`、`content`、`categoryId`、`coverId`、`videoId`、`active`、`pinned`、`indexable`、`publishedAt`、`metaTitle`、`metaDescription`、`slug`、`tagIds`、`tagNames`、`dryRun`（默认 `true`）。当 `tagNames` 包含尚不存在的标签时自动创建并关联 |
+| `inocean-blog-category-list` | 列出与搜索博客分类及文章数 | `query`、`limit`、`offset` |
+| `inocean-blog-category-write` | 创建或更新博客分类 | `id`、`name`、`description`、`position`、`dryRun`（默认 `true`） |
+| `inocean-blog-tag-list` | 列出与搜索 Shopware 共享标签及博客使用计数 | `query`、`usedInBlogOnly`、`limit`、`offset` |
+| `inocean-blog-tag-create` | 创建 Shopware 共享标签（支持按名称忽略大小写去重） | `name`、`deduplicateByName`（默认 `true`）、`dryRun`（默认 `true`） |
+
+所有写入工具默认 `dryRun: true`（校验并回滚），确认无误后传 `dryRun: false` 保存。使用请求头 `sw-language-id` 读取或编辑指定语言的译文。也可配合 Shopware 原生 `shopware-entity-search`、`shopware-entity-read` 等实体工具使用。[Shopware MCP 文档](https://developer.shopware.com/docs/products/tools/mcp-server/intro.html)
 
 ## 卸载
 

@@ -1,7 +1,7 @@
 <?php declare(strict_types=1);
 
 use Inocean\Blog\Administration\PreviewController;
-use Inocean\Blog\Mcp\{CategoryWriteTool, PostWriteTool};
+use Inocean\Blog\Mcp\Tool\{CategoryListTool, CategoryWriteTool, PostListTool, PostWriteTool, TagCreateTool, TagListTool};
 use Inocean\Blog\Content\{CategoryDefinition, CategoryTranslationDefinition, PostDefinition, PostTagDefinition, PostTranslationDefinition, PublishedPosts};
 use Inocean\Blog\Seo\{BlogSeoIndexer, BlogSeoRoute, BlogSitemapProvider};
 use Inocean\Blog\StoreApi\BlogController;
@@ -19,10 +19,20 @@ return static function (ContainerConfigurator $config): void {
     $services->set(PostTagDefinition::class);
     $services->set(PreviewController::class)->public();
 
+    $services->set(PostListTool::class)->tag('shopware.mcp.tool');
     $services->set(PostWriteTool::class)
-        ->arg('$repository', service('ino_blog_post.repository'))->tag('shopware.mcp.tool');
+        ->arg('$posts', service('ino_blog_post.repository'))
+        ->arg('$postTags', service('ino_blog_post_tag.repository'))
+        ->arg('$tags', service('tag.repository'))
+        ->tag('shopware.mcp.tool');
+    $services->set(CategoryListTool::class)->tag('shopware.mcp.tool');
     $services->set(CategoryWriteTool::class)
-        ->arg('$repository', service('ino_blog_category.repository'))->tag('shopware.mcp.tool');
+        ->arg('$categories', service('ino_blog_category.repository'))
+        ->tag('shopware.mcp.tool');
+    $services->set(TagListTool::class)->tag('shopware.mcp.tool');
+    $services->set(TagCreateTool::class)
+        ->arg('$tags', service('tag.repository'))
+        ->tag('shopware.mcp.tool');
 
     $services->set(BlogSeoRoute::class)->tag('shopware.entity.seo_url.route');
     $services->set(BlogSeoIndexer::class)
