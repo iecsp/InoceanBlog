@@ -1,7 +1,7 @@
 {
     "name": "inocean/blog",
     "description": "Multilingual headless blog for Shopware",
-    "version": "1.2.0",
+    "version": "1.2.1",
     "type": "shopware-platform-plugin",
     "license": "MIT",
     "require": {
@@ -12,6 +12,12 @@
     },
     "autoload": {
         "psr-4": { "Inocean\\Blog\\": "src/" }
+    },
+    "autoload-dev": {
+        "psr-4": { "Inocean\\Blog\\Tests\\": "tests/" }
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^11.5"
     },
     "extra": {
         "shopware-plugin-class": "Inocean\\Blog\\InoceanBlog",

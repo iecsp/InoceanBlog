@@ -36,7 +36,10 @@ return static function (ContainerConfigurator $config): void {
 
     $services->set(BlogSeoRoute::class)->tag('shopware.entity.seo_url.route');
     $services->set(BlogSeoIndexer::class)
-        ->arg('$salesChannels', service('sales_channel.repository'));
+        ->arg('$salesChannels', service('sales_channel.repository'))
+        ->arg('$posts', service('ino_blog_post.repository'))
+        ->arg('$seoTwig', service('shopware.seo_url.twig'))
+        ->arg('$router', service('router.default'));
     $services->set(BlogSitemapProvider::class);
     $services->set(PublishedPosts::class)
         ->args([service('ino_blog_post.repository'), service('seo_url.repository')]);

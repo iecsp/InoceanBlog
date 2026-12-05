@@ -36,7 +36,7 @@ bin/console cache:clear
 
 ### SEO 与爬虫
 
-1. 升级到 1.2 后运行 `bin/console dal:refresh:index --only=ino_blog_post.seo-url`，为现有文章重建路径。后台保存文章后会更新索引。即使未配置外部域名，Store API 也可返回相对 `seoPath`。如需绝对 `canonicalUrl`、RSS 和 Shopware sitemap，请为每种语言配置 Nuxt 域名并标记 **External storefront**。
+1. 升级到 1.2.1 后运行 `bin/console dal:refresh:index --only=ino_blog_post.seo-url`，为现有文章重建路径。后台保存文章或译文后也会走同一索引。自 1.2.1 起，Headless 渠道会按 `sales_channel_language` 为每种语言写入相对 SEO 路径，即使该语言没有 **External storefront** 域名。Store API 因此可以返回 `seoPath`，`/store-api/ino-blog/resolve?path=blog/<slug>` 也能解析。绝对 `canonicalUrl`、RSS 和 Shopware sitemap 仍由 `PublishedPosts::domain()` 取域名，需要为每种语言配置 Nuxt 域名并标记 **External storefront**。
 2. 前端优先使用 API 返回的 `seoPath`。默认模板使用后台按语言填写的 URL 别名，例 `blog/inocean-intelligent-marketing`。未填写别名时使用连字符分隔的标题，并附加文章 ID 以避免同名冲突。通过 `/ino-blog/resolve` 读取文章时，历史别名仍可解析，前端应对旧别名和旧 ID 路径返回 301 到当前 SEO URL。
 3. Nuxt 应服务端渲染可索引文章并输出 canonical、SEO 标题和描述。可用详情数据生成 Schema.org `BlogPosting`。在 Nuxt 域名下公开 Shopware 生成的 sitemap，代理 RSS 接口并在 HTML 中声明 feed 链接。由 Nuxt 服务端注入渠道与语言参数，便于爬虫和订阅工具访问。要构建 AI 检索索引，可遍历 `/index`，定期移除列表中已不存在的条目。
 
