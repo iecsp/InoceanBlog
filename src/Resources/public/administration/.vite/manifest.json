@@ -1,6 +1,6 @@
 {
   "ino-blog-detail.vue.shopware-setup.vue": {
-    "file": "assets/ino-blog-detail.vue.shopware-setup-ZwKjwtIG.js",
+    "file": "assets/ino-blog-detail.vue.shopware-setup-KLCEke2E.js",
     "name": "ino-blog-detail.vue.shopware-setup",
     "src": "ino-blog-detail.vue.shopware-setup.vue",
     "isDynamicEntry": true,
@@ -8,11 +8,11 @@
       "main.js"
     ],
     "css": [
-      "assets/ino-blog-detail.vue-DrD9FUGQ.css"
+      "assets/ino-blog-detail.vue-Oz-fLCQM.css"
     ]
   },
   "ino-blog-list.vue.shopware-setup.vue": {
-    "file": "assets/ino-blog-list.vue.shopware-setup-BxMnje68.js",
+    "file": "assets/ino-blog-list.vue.shopware-setup-Ch5bigns.js",
     "name": "ino-blog-list.vue.shopware-setup",
     "src": "ino-blog-list.vue.shopware-setup.vue",
     "isDynamicEntry": true,
@@ -21,7 +21,7 @@
     ]
   },
   "main.js": {
-    "file": "assets/inocean-blog-Dg7nVEVc.js",
+    "file": "assets/inocean-blog-CFeul8cp.js",
     "name": "inocean-blog",
     "src": "main.js",
     "isEntry": true,

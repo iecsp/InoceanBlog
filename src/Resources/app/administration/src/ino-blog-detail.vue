@@ -136,7 +136,7 @@
 </template>
 
 <script setup>
-import { computed, getCurrentInstance, ref, watch } from 'vue';
+import { computed, getCurrentInstance, onBeforeUnmount, ref, watch } from 'vue';
 import { notify } from './notify';
 
 const props = defineProps({
@@ -313,6 +313,14 @@ function insertImage(selection) {
 }
 
 watch(() => [props.kind, props.id], load, { immediate: true });
+
+// Optional hook for the InoceanAiAgent admin copilot: lets it read and fill this form and use the
+// page's own save(). Without that plugin the service does not exist and nothing happens.
+const copilotRegistry = Shopware.Service('inoCopilotRegistry');
+const copilotUnregister = copilotRegistry?.registerPage?.('ino-blog-detail', {
+    kind: () => props.kind, id: () => props.id, entity: () => entity.value, busy: () => loading.value || saving.value, canEdit: () => canEdit.value, save,
+});
+onBeforeUnmount(() => copilotUnregister?.());
 
 swDefinePublic({});
 </script>
